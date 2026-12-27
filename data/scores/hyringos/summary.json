@@ -1,0 +1,26 @@
+{
+  "platform": "hyringos",
+  "track": "recruiting",
+  "total_queries": 30,
+  "completed_queries": 30,
+  "scores": {
+    "relevance_precision": 86.22,
+    "effective_coverage": 96.0,
+    "information_utility": 91.83,
+    "overall": 91.35,
+    "task_completion_rate": 100.0,
+    "mean_qualified_results": 24.0
+  },
+  "k15_parity": {
+    "effective_coverage": 100.0,
+    "overall": 92.68
+  },
+  "run_metadata": {
+    "run_date": "2026-12-26",
+    "num_results_per_query": 25,
+    "avg_retrieval_latency_s": 1.3,
+    "total_retrieval_cost_usd": 0.638,
+    "avg_retrieval_cost_usd": 0.0213,
+    "clean_evaluations": "747/750"
+  }
+}
