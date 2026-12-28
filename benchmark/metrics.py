@@ -353,20 +353,22 @@ def compute_platform_scores(
             continue
         cat_ndcg = sum(q.ndcg_10 for q in cat_qs) / cat_total * 100
         cat_qualified = sum(q.num_qualified for q in cat_qs) / cat_total
-        cat_coverage = sum(q.coverage_score for q in cat_qs) / cat_total * 100
+        cat_success = sum(1 for q in cat_qs if q.task_success) / cat_total
+        cat_coverage = (
+            cat_success * (sum(q.coverage_score for q in cat_qs) / cat_total) * 100
+        )
         cat_utility_vals = [q.utility_score for q in cat_qs if q.utility_score > 0]
         cat_utility = (
             sum(cat_utility_vals) / len(cat_utility_vals) * 100
             if cat_utility_vals
             else 0.0
         )
-        cat_success = sum(1 for q in cat_qs if q.task_success) / cat_total * 100
 
         by_category[cat] = {
             "relevance_precision": round(cat_ndcg, 2),
             "effective_coverage": round(cat_coverage, 2),
             "information_utility": round(cat_utility, 2),
-            "task_completion_rate": round(cat_success, 2),
+            "task_completion_rate": round(cat_success * 100, 2),
             "mean_qualified_results": round(cat_qualified, 1),
             "num_queries": cat_total,
         }
